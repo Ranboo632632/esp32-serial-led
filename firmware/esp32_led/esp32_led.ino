@@ -63,6 +63,16 @@ static void endOfLine(void)
 
     lineBuf[lineLen] = '\0';
 
+    /*
+     * 回显：ECHO ON 时先把收到的这一行原样打回去，再执行。
+     * 回显是 G2 加的功能，默认关闭（DEFAULT_ECHO 0），
+     * 所以 H3 要求的四条命令响应格式完全不受影响。
+     */
+    if (echoOn) {
+        Serial.print(">> ");
+        Serial.println(lineBuf);
+    }
+
 
     /*
      * 用 strcmp 而不是 strcasecmp —— 题目要求区分大小写，
