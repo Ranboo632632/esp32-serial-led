@@ -27,6 +27,9 @@
 static bool          ledOn    = false;
 static unsigned long btnCount = 0;
 
+/* 命令行回显开关（ECHO ON / ECHO OFF 切换，上电取 DEFAULT_ECHO） */
+static bool echoOn = (DEFAULT_ECHO != 0);
+
 /* 串口行缓冲 */
 static char    lineBuf[LINE_MAX + 1];   /* +1 放 '\0' */
 static uint8_t lineLen      = 0;
@@ -60,6 +63,7 @@ static void endOfLine(void)
 
     lineBuf[lineLen] = '\0';
 
+
     /*
      * 用 strcmp 而不是 strcasecmp —— 题目要求区分大小写，
      * 所以 "on" / "On" / "oN" 都必须落到最后的 ERR 分支。
@@ -80,6 +84,12 @@ static void endOfLine(void)
     } else if (strcmp(lineBuf, "RESET") == 0) {
         btnCount = 0;
         Serial.println("OK COUNT=0");
+    } else if (strcmp(lineBuf, "ECHO ON") == 0) {
+        echoOn = true;
+        Serial.println("OK ECHO=1");
+    } else if (strcmp(lineBuf, "ECHO OFF") == 0) {
+        echoOn = false;
+        Serial.println("OK ECHO=0");
     } else {
         /* 非法命令：回 ERR，但 ledOn 与 btnCount 都不动 */
         Serial.println("ERR");
