@@ -73,7 +73,6 @@ static void endOfLine(void)
         Serial.println(lineBuf);
     }
 
-
     /*
      * 用 strcmp 而不是 strcasecmp —— 题目要求区分大小写，
      * 所以 "on" / "On" / "oN" 都必须落到最后的 ERR 分支。
