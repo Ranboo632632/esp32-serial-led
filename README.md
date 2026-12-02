@@ -31,6 +31,7 @@ esp32-serial-led/
 ├── docs/
 │   ├── wiring.md                  接线表、引脚分配与首次烧录检查清单
 │   ├── git-basics.md              Git / GitHub 与工作区、提交、远程仓库的说明
+│   ├── git-commands.md            clone / pull / commit / push / revert 的适用场景
 │   └── ai-log/                    AI 协作记录（需求拆解、实现、核验）
 │       └── .gitkeep
 ├── assets/                        接线照片、原理图等静态素材
