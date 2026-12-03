@@ -19,7 +19,7 @@
 #define SERIAL_SETTLE_MS 300 
 // 上电后给 USB 枚举留点时间，再打 READY 
 
-#define LINE_MAX    32
+#define CMD_LINE_MAX    32
 
 /* ---------- 按键去抖 ---------- */
 #define DEBOUNCE_MS 30
