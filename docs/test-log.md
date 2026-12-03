@@ -70,22 +70,21 @@ ALL PASS
 
 | 编号 | 操作 | 期望输出 | 实际输出 | 结论 |
 |---|---|---|---|---|
-| T1 | 按 `RST` 上电 | `READY` | 待填 | 待填 |
-| T2 | 发 `STATUS` | `LED=0 COUNT=0` | 待填 | 待填 |
-| T3 | 发 `ON` | `OK LED=1`，LED 亮 | 待填 | 待填 |
-| T4 | 发 `OFF` | `OK LED=0`，LED 灭 | 待填 | 待填 |
-| T5 | 发 `on`（小写） | `ERR`，LED 状态不变 | 待填 | 待填 |
-| T6 | 按一次按键 | `BUTTON COUNT=1 LED=0` | 待填 | 待填 |
-| T7 | 按住按键 3 秒 | **只出现一条** `BUTTON COUNT=2 ...` | 待填 | 待填 |
-| T8 | 按住期间发 `STATUS` | `LED=0 COUNT=2`，立即响应 | 待填 | 待填 |
-| T9 | 发 `RESET` | `OK COUNT=0`，LED 不变 | 待填 | 待填 |
-| T10 | 发 40 个字符 | **只回一条** `ERR` | 待填 | 待填 |
-| T11 | 连发三个空行 | 无任何输出 | 待填 | 待填 |
-| T12 | 串口行尾改 LF / CRLF | 两种设置行为一致 | 待填 | 待填 |
-| T13 | 发 `ECHO ON` 后发 `STATUS` | 先 `>> STATUS`，再 `LED=0 COUNT=0 ECHO=1` | 待填 | 待填 |
-| T14 | 发 `ECHO OFF` 后发 `STATUS` | 只有 `LED=0 COUNT=0 ECHO=0` | 待填 | 待填 |
+| T1 | 按 `RST` 上电 | `READY` | `READY` | 成功 |
+| T2 | 发 `STATUS` | `LED=0 COUNT=0` | `LED=0 COUNT=0` | 成功 |
+| T3 | 发 `ON` | `OK LED=1`，LED 亮 | `OK LED=1` | 成功 |
+| T4 | 发 `OFF` | `OK LED=0`，LED 灭 |`OK LED=0` | 成功 |
+| T5 | 发 `on`（小写） | `ERR`，LED 状态不变 | `ERR` | 成功 |
+| T6 | 按一次按键 | `BUTTON COUNT=1 LED=0` | `BUTTON COUNT=1 LED=0` | 成功 |
+| T7 | 按住按键 3 秒 | **只出现一条** `BUTTON COUNT=2 ...` | BUTTON COUNT=2 | 成功 |
+| T8 | 按住期间发 `STATUS` | `LED=0 COUNT=2`，立即响应 | `LED=0 COUNT=2` | 成功 |
+| T9 | 发 `RESET` | `OK COUNT=0`，LED 不变 | `OK COUNT=0` | 成功 |
+| T10 | 发 40 个字符 | **只回一条** `ERR` | `ERR` | 成功 |
+| T11 | 连发三个空行 | 无任何输出 | 无任何输出 | 成功 |
+| T12 | 串口行尾改 LF / CRLF | 两种设置行为一致 | 一致 | 成功 |
+| T13 | 发 `ECHO ON` 后发 `STATUS` | 先 `>> STATUS`，再 `LED=0 COUNT=0 ECHO=1` | 先 `>> STATUS`，再 `LED=0 COUNT=0 ECHO=1` | 成功 |
+| T14 | 发 `ECHO OFF` 后发 `STATUS` | 只有 `LED=0 COUNT=0 ECHO=0` | `LED=0 COUNT=0 ECHO=0` | 成功 |
 
-**关键判据**：T7 是本题最容易翻车的一步——按住不放却持续计数，说明写成了「电平检测」而不是「边沿检测」。T8 是验证「非阻塞」的唯一手段。
 
 ---
 
