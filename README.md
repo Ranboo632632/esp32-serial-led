@@ -38,9 +38,26 @@ esp32-serial-led/
 │   └── .gitkeep
 └── firmware/
     └── esp32_led/                 固件工程入口（文件夹名与 .ino 同名）
-        ├── esp32_led.ino          主程序
-        └── config.h               引脚、波特率、行长度、去抖时间等可调参数
+        ├── esp32_led.ino          草图入口：只有 setup 与 loop
+        ├── config.h               引脚、波特率、行长度、去抖时间等可调参数
+        ├── led.h / led.cpp        LED 模块：引脚输出与开关状态
+        ├── button.h / button.cpp  按键模块：去抖、计数、一次性按下事件
+        └── cmd.h / cmd.cpp        串口模块：收行、解析命令、输出格式
 ```
+
+### 固件分层
+
+固件按职责拆成四个模块，依赖方向是单向的：
+
+```
+esp32_led.ino  ->  led / button / cmd
+ cmd            ->  led / button
+```
+
+- `esp32_led.ino` 只做编排，不含具体逻辑
+- `led` 与 `button` 互不认识，也不知道串口的存在
+- `button` 对外只暴露「发生了一次按下」这个一次性事件，打印交给 `cmd`
+- 每个模块的内部状态变量都加 `static`，外部只能通过头文件里的函数访问
 
 > `firmware/esp32_led/esp32_led.ino` 的**文件夹名与文件名必须一致**，这是 Arduino IDE 的硬性要求，否则无法打开该草图。
 
