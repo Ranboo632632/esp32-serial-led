@@ -29,11 +29,14 @@ esp32-serial-led/
 ├── README.md                      本文件：项目说明与复现步骤
 ├── .gitignore                     不纳入版本管理的文件清单
 ├── docs/
-│   ├── wiring.md                  接线表、引脚分配与首次烧录检查清单
-│   ├── git-basics.md              Git / GitHub 与工作区、提交、远程仓库的说明
+│   ├── requirements.md            需求拆解与验收条件
+│   ├── qa.md                      项目问答（硬件选择、固件设计、调试取舍）
+│   ├── wiring.md                  接线表、引脚选择理由、首次烧录检查清单
+│   ├── test-log.md                测试记录：编译、烧录、功能验收、异常处理
+│   ├── git-basics.md              Git 与 GitHub 的区别，工作区 / 提交 / 远程仓库
 │   ├── git-commands.md            clone / pull / commit / push / revert 的适用场景
-│   └── ai-log/                    AI 协作记录（需求拆解、实现、核验）
-│       └── .gitkeep
+│   └── ai-log/
+│       └── README.md              AI 协作记录（需求拆解 / 功能实现 / 核验修复）
 ├── assets/                        接线照片、原理图等静态素材
 │   └── .gitkeep
 └── firmware/
